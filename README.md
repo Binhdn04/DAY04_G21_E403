@@ -1,12 +1,15 @@
 # Day 04 Lab v2 — Research Agent Tool Eval
 ---
-## Thành viên nhóm
 
-Bùi Duy Hải  - 2A202601878   
-Đoàn Nhật Bình  - 2A202602018  
-Phan Bá Khánh Linh  - 2A202601989 
-Lê Trung Hiếu  - 2A202601917    
-Nguyễn Minh Thu  - 2A202601631 
+# 👥 Thành viên nhóm
+
+| STT | Họ và tên | Mã học viên |
+|:---:|-----------|-------------|
+| 1 | Bùi Duy Hải | 2A202601878 |
+| 2 | Đoàn Nhật Bình | 2A202602018 |
+| 3 | Phan Bá Khánh Linh | 2A202601989 |
+| 4 | Lê Trung Hiếu | 2A202601917 |
+| 5 | Nguyễn Minh Thu | 2A202601631 |
 
 ---
 ## Brief
