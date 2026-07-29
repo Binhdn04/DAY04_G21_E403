@@ -1,0 +1,1091 @@
+{
+  "run_id": "v3_B_group_openrouter_20260729T113413440867",
+  "version": "v3",
+  "artifact_version": "v3+peb1c8179815b+t6cdb53d5d7b8",
+  "prompt_hash": "eb1c8179815bd79d34de7d326420bb99b3072e6e8ae96464c02d4411f905fc68",
+  "tools_hash": "6cdb53d5d7b8de80d60b298b1357f462cedbedfae261d5ba60b08ccc401687c5",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "C:\\Users\\ADMIN\\Documents\\VinUni\\Thực hành\\DAY04_G21_E403\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\Users\\ADMIN\\Documents\\VinUni\\Thực hành\\DAY04_G21_E403\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_group_eval",
+  "dataset_role": "eval_group",
+  "description": "Bộ benchmark 10 test case do nhóm xây dựng để đánh giá Research Agent ở Phase B.",
+  "generated_at": "2026-07-29T11:34:13",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 2,
+    "case_accuracy": 0.2,
+    "tool_routing_accuracy": 0.5,
+    "argument_accuracy": 0.2,
+    "multiturn_accuracy": 0.4,
+    "failure_counts": {
+      "wrong_tool": 1,
+      "wrong_arg_value": 1,
+      "unnecessary_tool": 2,
+      "missing_info": 2,
+      "out_of_scope": 1,
+      "wrong_boundary": 1
+    },
+    "observed_mismatch_counts": {
+      "wrong_arg_value": 3,
+      "unexpected_tool_call": 5
+    }
+  },
+  "results": [
+    {
+      "id": "CASE_01_single_wrong_tool",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra model chọn đúng tool papers để tìm bài báo khoa học thay vì dùng nhầm tool lookup thông thường."
+      },
+      "input": "Tìm kiếm các bài báo khoa học mới nhất về LLM Agent công bố gần đây.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "LLM Agent",
+              "max_results": 5,
+              "sort_by": "submittedDate"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "LLM Agent",
+              "max_results": 5,
+              "sort_by": "lastUpdatedDate"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "sort_by: expected 'submittedDate', got 'lastUpdatedDate'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "LLM Agent",
+            "max_results": 5,
+            "sort_by": "lastUpdatedDate"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "LLM Agent",
+            "api_query": "all:LLM AND all:Agent",
+            "total_results": 15537,
+            "items": [
+              {
+                "arxiv_id": "2607.26017v1",
+                "title": "UniMem: Complementary Episodic-to-Parametric Memory for Boundary-Agnostic Task Streams",
+                "summary": "Memory is essential for LLM agents to accumulate task experience and reuse task-specific execution strategies. However, real-world deployment over boundary-agnostic and evolving task streams exposes a fundamental stability-plasticity dilemma. External retrieval-based memory can rapidly absorb new evidence, but it often fails to internalize recurring execution patterns and incurs inference-time retrieval overhead. Parametric memory enables stable and efficient execution once learned, but typically relies on explicit task boundaries and fixed parameter budgets. Inspired by the human brain, which balances plasticity and stability through complementary episodic storage and gradual consolidation, we propose UniMem, a self-routing framework for autonomous memory management. UniMem uses learnable routing tokens as memory controllers, enabling adaptive coordination between complementary memory pathways: novel or sparse tasks are retained in an episodic buffer for retrieval-augmented execution, while recurring and reliable patterns are consolidated into expandable parametric memory. By decoupling task identification from task execution with routing tokens and parametric memory blocks, UniMem expands memory on demand without task labels during deployment or uncontrolled parameter growth. Experiments on long-horizon streaming task sequences show that UniMem consistently outperforms baselines while maintaining execution fidelity, achieving an average gain of 4.0 EM points across three backbone models.",
+                "authors": [
+                  "Siyu Xia",
+                  "Chenheng Zhang",
+                  "Yanting Wu",
+                  "Haoxuan Li",
+                  "Jiajun Chai",
+                  "Xiaohan Wang",
+                  "Guojun Yin",
+                  "Wei Lin",
+                  "Zhouchen Lin",
+                  "Haifeng Zhang",
+                  "Jun Wang"
+                ],
+                "published": "2026-07-28T17:28:21Z",
+                "updated": "2026-07-28T17:28:21Z",
+                "url": "http://arxiv.org/abs/2607.26017v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.26017v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL"
+                ]
+              },
+              {
+                "arxiv_id": "2607.25992v1",
+                "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+                "summary": "Recently, memory management has become a key infrastructure for LLM-based agents, as it directly affects long-horizon reasoning, personalized responses, and knowledge reuse. However, existing LLM memory systems typically adopt a coarse-grained (utility-agnostic) manner that treats heterogeneous user-LLM interaction records uniformly, leading to redundant and low-impact records persisting in the memory repository. To address this challenge, we present MemLens, a value-aware memory management system that takes memory records as first-class data objects. MemLens provides an end-to-end interactive analytics dashboard that exposes the complete memory lifecycle, including Shapley-style memory evaluation, value-aware storage, and memory-assisted response. Through a study-copilot application, the system enables users to inspect memory values, visualize hierarchical memory structures, and compare various memory management strategies in terms of response quality, retrieval latency, and token consumption. Therefore, our MemLens can serve as an efficient, interpretable, and personalized long-term memory management system for LLM-based agents.",
+                "authors": [
+                  "Shuyue Wei",
+                  "Chang Liu",
+                  "Zimu Zhou",
+                  "Yongxin Tong",
+                  "Lizhen Cui"
+                ],
+                "published": "2026-07-28T17:08:56Z",
+                "updated": "2026-07-28T17:08:56Z",
+                "url": "http://arxiv.org/abs/2607.25992v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.25992v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.DB",
+                "categories": [
+                  "cs.DB",
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2607.25886v1",
+                "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
+                "summary": "Recursive self-improvement requires turning evidence of model failures into better models. Data-centric post-training research entails diagnosing capability gaps, designing and validating training-data strategies, and learning from checkpoint feedback. Can LLM agents automate this loop? Existing benchmarks entangle research decisions with optimization, serving, evaluation, and systems implementation, obscuring agents' research capability. We introduce RSIBench-Data, a controlled benchmark of LLM agents as data-centric researchers with a fixed post-training stack. Agents iteratively revise training-data strategies for a fixed target model; training and serving use Tinker-backed services, official evaluation runs through Harbor and E2B sandboxes, and budgets are fixed across agents. We evaluate four frontier agents on six benchmarks across software engineering, terminal use, scientific question answering, and mathematics. Agents demonstrate core data-centric research capabilities: in 58.33\\% of settings, they improve upon the first valid attempt by refining strategies from feedback. However, improvement is inconsistent. Among searches continuing after the best observed score, 78.26\\% end with a lower-scoring final attempt, while the rest only recover the same peak. A strong candidate may therefore appear early or midway through a run even as later revisions fail. Trajectory analysis identifies four patterns in stronger runs: accurate hypotheses, validation-grounded supervision, behavior-aligned data, and preservation of strong checkpoints. These findings suggest that current agents can make useful data-centric discoveries but cannot yet translate feedback into consistent improvements. RSIBench-Data provides a measurable, auditable testbed for the research capabilities required for recursive self-improvement. We open-source our code at https://github.com/evolvent-ai/RSIBench-Data.",
+                "authors": [
+                  "Fanqing Meng",
+                  "Lingxiao Du",
+                  "Qiguang Chen",
+                  "Ziqi Zhao",
+                  "Haocheng Lu",
+                  "Mengkang Hu",
+                  "Michael Qizhe Shieh"
+                ],
+                "published": "2026-07-28T15:46:41Z",
+                "updated": "2026-07-28T15:46:41Z",
+                "url": "http://arxiv.org/abs/2607.25886v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.25886v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.SE",
+                "categories": [
+                  "cs.SE",
+                  "cs.CL"
+                ]
+              },
+              {
+                "arxiv_id": "2607.25877v1",
+                "title": "Runtime Uncertainty Monitoring for LLM-Based Multi-Agent Systems Using Bayesian Networks",
+                "summary": "This paper investigates how multi-agent systems (MAS)-based on large language models (LLMs) can support actuarial risk modelling, with a particular focus on uncertainty quantification. Actuarial workflows represent a high-stakes decision-support setting where unreliable outputs may lead to incorrect risk assessment, unfair pricing, and regulatory non-compliance. To address uncertainty introduced by the probabilistic nature of LLMs and dependencies between agents, a multi-agent framework is proposed in which specialised agents perform data preparation, modelling, review, and explanation tasks under a central hub. The main contribution is a novel approach to uncertainty propagation using token-level log-probabilities and a Bayesian Network. Importantly, log probabilities are not treated as direct probabilities of correctness or task success. Instead, length-normalised log-probability summaries are transformed into calibrated task-level confidence estimates before incorporation into the Bayesian Network. Results show that the framework reproduces baseline actuarial performance while providing additional insight into workflow stability and runtime uncertainty propagation.",
+                "authors": [
+                  "Bart Custers",
+                  "Koorosh Aslansefat"
+                ],
+                "published": "2026-07-28T15:39:43Z",
+                "updated": "2026-07-28T15:39:43Z",
+                "url": "http://arxiv.org/abs/2607.25877v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.25877v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2607.25853v1",
+                "title": "HiSkill: Empowering LLM Agents with Hierarchical Skill Graphs",
+                "summary": "Skills have become an important abstraction for enabling large language model (LLM) agents to reuse past experience in long-horizon interactive tasks. However, existing trajectory-to-skill methods often produce flat collections of high-level textual skills that are stored and retrieved independently, leaving skill relations underutilized and maintaining a gap between high-level skills and executable actions. In this paper, we propose HiSkill, a hierarchical skill graph framework that organizes interaction trajectories into a directed graph with skill nodes, AtomicOp nodes, and typed edges. Specifically, the graph connects reusable high-level skills with executable action templates, while also capturing decomposition, temporal transition, compatibility, support, and recovery relations among them. At inference time, HiSkill retrieves a compact task-relevant subgraph and performs subgraph-guided task execution, where a symbolic task state, an active skill, and the retrieved subgraph guide the LLM agent to switch skills, select AtomicOps, and ground executable actions iteratively. Experiments on three interactive environments show that HiSkill outperforms state-of-the-art baselines while reducing inference token consumption, demonstrating the effectiveness of bridging high-level skills and executable action grounding through a hierarchical skill graph. Our data and code is available at https://github.com/BUPT-GAMMA/HiSkill.",
+                "authors": [
+                  "Yu Hao",
+                  "Jinxuan Cai",
+                  "Qi Zhang",
+                  "Yawen Li",
+                  "Zhiqiang Zhang",
+                  "Chuan Shi",
+                  "Cheng Yang"
+                ],
+                "published": "2026-07-28T15:25:47Z",
+                "updated": "2026-07-28T15:25:47Z",
+                "url": "http://arxiv.org/abs/2607.25853v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.25853v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ]
+    },
+    {
+      "id": "CASE_02_single_wrong_arg_value",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra model trích xuất đúng giá trị tham số timeframe là 'week' ứng với 'trong tuần qua'."
+      },
+      "input": "Tổng hợp tin tức công nghệ mới nhất trong tuần qua.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "technology news",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "tin tức công nghệ",
+              "timeframe": "week",
+              "max_results": 5,
+              "topic": "news"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_arg_value",
+        "failures": [
+          "query: expected 'technology news', got 'tin tức công nghệ'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "tin tức công nghệ",
+            "timeframe": "week",
+            "max_results": 5,
+            "topic": "news"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "tin tức công nghệ",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Khởi công Dự án xây dựng mới Học viện Kỹ thuật và Công nghệ an ninh",
+                "url": "https://bocongan.gov.vn/bai-viet/khoi-cong-du-an-xay-dung-moi-hoc-vien-ky-thuat-va-cong-nghe-an-ninh-1785232290",
+                "source": "bocongan.gov.vn",
+                "summary": "27/07/2026## Lãnh đạo Bộ Công an dng hoa, dng hương tri n các Anh hùng Liệt sĩ tại Khu di tích lịch sử quốc gia đặc biệt Ngã ba Đồng Lộc\n\n27/07/2026\n\nTìm kiếm\n\n### Tin tức mới cập nhật\n\n## Lãnh đạo Bộ Công an gửi Thư khen Công an tỉnh Ninh Bình28/07/2026\n\n## Khai mạc lớp đào tạo nghiệp vụ chuyên môn về đấu thầu năm 2026\n\n28/07/2026## Lãnh đạo Bộ Công an gửi Thư khen Cục Cảnh sát phòng chống tội phạm về môi trường và Công an thành phố Hải Phòng [...] 28/07/2026## Cảnh sát cơ động TP Huế lan tỏa những việc làm đẹp từ phong trào thi đua “Ba Nhất”\n\n28/07/2026## Công an tỉnh Quảng Ngãi khởi tố 24 đối tượng trong đường dy cá độ bóng đá gần 1.200 tỷ đồng\n\n28/07/2026## Kịp thời ngăn chặn hàng chục thiếu niên gy rối tṛt tự công cộng, cố ý gy thương tích\n\n28/07/2026## Hải Phòng: Công an xã An Trường tổ chức nhiều hoạt động hè bổ ích cho các em thiếu nhi\n\n28/07/2026## Đắk Lắk: Bắt nhanh đối tượng xin đi nhờ xe rồi cướp xe máy\n\n28/07/2026 [...] 28/07/2026## Thông tin Dự án nhà ở cho lực lượng vũ trang Công an nhn dn tại phường Thành Nhất, tỉnh Đắk Lắk\n\n28/07/2026## Danh sách bổ sung người hành nghề khám bệnh, chữa bệnh tại Bệnh viện Công an tỉnh Nghệ An\n\n28/07/2026## Công an phường Nam Hoa Lư, tỉnh Ninh Bình kịp thời hỗ trợ khách du lịch người Anh nhận lại tài sản thất lạc\n\n28/07/2026## Công an Thành phố Hồ Chí Minh dng hương, thắp nến tưởng niệm các Anh hùng liệt sĩ",
+                "score": 0.36418998
+              },
+              {
+                "title": "Khoa học, công nghệ và đổi mới sáng tạo - Động lực quan trọng nâng cao chất lượng quản trị của Bộ Nội vụ",
+                "url": "https://tcnnld.vn/news/detail/72772/Khoa-hoc-cong-nghe-va-doi-moi-sang-tao---Dong-luc-quan-trong-nang-cao-chat-luong-quan-tri-cua-Bo-Noi-vu.html",
+                "source": "tcnnld.vn",
+                "summary": "Đến năm 2030, khoa học, công nghệ và đổi mới sáng tạo của Bộ Nội vụ cơ bản đáp ứng yêu cầu phát triển trong kỷ nguyên số; hình thành hệ sinh thái đổi mới sáng tạo trong ngành; xy dựng được các nền tảng dữ liệu số, công cụ phn tích và dự báo phục vụ quản lý nhà nước; nng cao năng lực nghiên cứu, năng lực đổi mới sáng tạo và năng lực hội nhập quốc tế của các tổ chức khoa học và công nghệ thuộc Bộ”./.\n\nNguyễn Thìn\n\nChia sẻ bài viết:\n\nTin tức cùng chuyên mục [...] ## Thông báo Hội nghị lần thứ ba, Ban Chấp hành Trung ương Đảng khóa XIV\n\nNgày đăng 24/07/2026\n\n\n\n## Toàn văn bài phát biểu bế mạc Hội nghị lần thứ 3 Ban Chấp hành Trung ương Đảng khóa XIV của Tổng Bí thư, Chủ tịch nước Tô Lm\n\nNgày đăng 24/07/2026\n\n\n\n## Lạng Sơn giải bài toán nhn lực cấp xã sau sắp xếp đơn vị hành chính\n\nNgày đăng 24/07/2026\n\n\n\n## Thủ tướng Lê Minh Hưng: Sự hy sinh của các thế hệ cha anh mãi mãi trường tồn cùng non sông đất nước\n\nNgày đăng 23/07/2026 [...] ## Tiêu điểm\n\n\n\n### Bộ Nội vụ tổ chức gặp mặt, tri n công chức, viên chức là thương binh và thn nhn liệt sĩ\n\n## Tin mới nhất\n\n\n\n### HANOI PEST CONTROL: 25 NĂM ĐỒNG HÀNH, KIẾN TẠO GIÁ TRỊ BỀN VỮNG\n\n\n\n### Ty Ninh xy dựng nông thôn mới, đô thị văn minh\n\n\n\n### CÔNG TY CỔ PHẦN BẢO VỆ MAI SƠN LM\n\n\n\n### Phú Thọ hoàn thành điều tra 3.154 cơ sở hành chính, sự nghiệp\n\n\n\n### Quảng Trị: Xy dựng hạ tầng, kiến tạo nông thôn thông minh để phát triển bền vững",
+                "score": 0.3615484
+              },
+              {
+                "title": "Thông báo đề xuất nhu cầu đặt hàng nhiệm khoa học công nghệ, đổi mới sáng tạo",
+                "url": "https://moit.gov.vn/khoa-hoc-va-cong-nghe/thong-bao-de-xuat-nhu-cau-dat-hang-nhiem-khoa-hoc-cong-nghe-doi-moi-sang-tao.html",
+                "source": "moit.gov.vn",
+                "summary": "Bộ Công Thương yêu cầu tăng cường kiểm tra kinh doanh bán lẻ xăng dầu, đảm bảo nguồn cung\n\nBộ Công Thương yêu cầu tăng cường kiểm tra kinh doanh bán lẻ xăng dầu, đảm bảo nguồn cung\n\nThông tin mới về tình hình triển khai xăng sinh học E10\n\nLạng Sơn: Tiêu hủy nhiều hàng hóa xm phạm quyền sở hữu trí tuệ\n\n### Tin nổi bật\n\nBộ Công Thương ban hành Chương trình hành động thực hiện mục tiêu tăng trưởng hai con số [...] Biểu mẫu đăng ký, nơi nhận hồ sơ Biểu mẫu BM-01 ban hành kèm theo Thông tư số 44/2025/TT-BKHCN của Bộ trưởng Bộ Khoa học và Công nghệ. Hồ sơ đăng ký gửi về Cục Đổi mới sáng tạo, Chuyển đổi xanh và Khuyến công (Bộ Công Thương) số 54 Hai Bà Trưng, phường Cửa Nam, Hà Nội.\n\nXem chi tiết tại đy.\n\nTags: Bộ Công Thương , khoa học công nghệ , đổi mới sáng tạo\n\n### Tin liên quan\n\nCông điện khẩn của Bộ Công Thương về ứng phó mưa lũ, đảm bảo an toàn hồ đập [...] Ghi rõ nguồn “Cổng thông tin điện tử Bộ Công Thương” khi trích dẫn lại tin từ địa chỉ này và phải được sự đồng ý bằng văn bản khi khai thác, dẫn nguồn.\n\nChung nhan Tin Nhiem\n\nNgôn ngữ \n\nTiếng Việt Tiếng Anh\n\nSite map\n\nBack to top",
+                "score": 0.3178607
+              },
+              {
+                "title": "Hà Tĩnh thúc đẩy hợp tác với Trường Cao đẳng Công nghệ cao Hà Nội trong giáo dục, AI và nông nghiệp bền vững",
+                "url": "https://hatinh.gov.vn/vi/bai-viet/ha-tinh-thuc-day-hop-tac-voi-truong-cao-dang-cong-nghe-cao-ha-noi-trong-giao-duc-ai-va-nong-nghiep-ben-vung",
+                "source": "hatinh.gov.vn",
+                "summary": "BBT\n\nQuay lại Tin tức - Sự kiện\n\n Lưu bài viết \"Lưu bài viết\")\n Chia sẻ \"Chia sẻ\")\n In \"In bài viết\")\n Sao chép \"Sao chép bài viết\")\n\n##### Chia sẻ bài viết\n\nFacebook   Twitter   Zalo\n\n##### Thông báo\n\nSao chép link thành công\n\nChỉ đạo điều hành\n\nHà Tĩnh triển khai Khung chuẩn mực đạo đức, văn hóa kinh doanh, xy dựng cộng đồng doanh nghiệp phát triển bền vững\n\n#### Hà Tĩnh triển khai Khung chuẩn mực đạo đức, văn hóa kinh doanh, xy dựng cộng đồng doanh nghiệp phát triển bền vững [...] 22/07/2026\n\nNhiều hoạt động ý nghĩa hướng tới 195 năm thành lập, 35 năm tái lập tỉnh Hà Tĩnh\n\n#### Nhiều hoạt động ý nghĩa hướng tới 195 năm thành lập, 35 năm tái lập tỉnh Hà Tĩnh\n\n13/07/2026\n\nPhó Thủ tướng Thường trực Chính phủ dng hương tại Khu di tích lịch sử Bãi Dừa\n\n#### Phó Thủ tướng Thường trực Chính phủ dng hương tại Khu di tích lịch sử Bãi Dừa\n\n10/07/2026\n\nHà Tĩnh công nhận 09 sáng kiến, đề tài khoa học có hiệu quả áp dụng cấp tỉnh [...] Đối với lĩnh vực giáo dục phổ thông, Trường Cao đẳng Công nghệ cao Hà Nội trao đổi định hướng triển khai Chương trình giáo dục STEM – AI – Robotics tại các cơ sở giáo dục trên địa bàn Hà Tĩnh. Đy là hướng tiếp cận phù hợp với yêu cầu đổi mới giáo dục, góp phần phát triển tư duy khoa học, năng lực sáng tạo, kỹ năng công nghệ cho học sinh ngay từ bậc phổ thông.\n\nÔng Lê Văn Trí, Giám đốc Công ty Cổ phần Công nghệ giáo dục Learn to leap chia sẻ về mô hình Chương trình giáo dục STEMP.",
+                "score": 0.28792346
+              },
+              {
+                "title": "Anthropic gần như đã tăng gấp ba chi phí vận động hành lang lên 3.53 triệu USD trong sáu tháng",
+                "url": "https://vn.beincrypto.com/ai-lobbying-spending-anthropic-openai-record",
+                "source": "vn.beincrypto.com",
+                "summary": "1900 bài viết\n\n# Anthropic gần như đã tăng gấp ba chi phí vận động hành lang lên 3.53 triệu USD trong sáu tháng\n\nAnthropic gần như đã tăng gấp ba chi phí vận động hành lang lên 3.53 triệu USD trong sáu tháng\nauthor avatar\neditor avatar\n\nCác công ty về công nghệ, trí tuệ nhân tạo và thị trường dự đoán đã chi số tiền kỷ lục để vận động hành lang tại Washington trong nửa đầu năm 2026. Những thông tin mới được công bố trong tháng này cho thấy mức độ mạnh mẽ của xu hướng này. [...] “Chiến dịch vận động không chỉ nhằm ngăn chặn các quy định, mà còn để thúc đẩy chính sách công nghiệp của nhà nước có lợi cho ngành này”, Amba Kak, đồng giám đốc điều hành AI Now Institute, chia sẻ.\n\nTheo dõi chúng tôi trên X để cập nhật tin tức mới nhất mỗi ngày\n\n## Issue One thống kê 324 người vận động hành lang tại 6 công ty [...] OpenAI cũng đã tăng gần gấp đôi khoản chi của mình, đạt mức kỷ lục 2.22 triệu USD. Các quy định liên bang về việc phát hành mô hình mới hiện đang đứng đầu chương trình nghị sự của ngành. Các công ty cũng đang tìm cách có tiếng nói trong xây dựng trung tâm dữ liệu, nguồn cung cấp điện và nhiều vấn đề khác.",
+                "score": 0.18492971
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "CASE_03_single_unnecessary_tool",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra model trả lời kiến thức chung trực tiếp mà không gọi tool tra cứu không cần thiết."
+      },
+      "input": "Thế nào là khái niệm Overfitting trong Machine Learning?",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Overfitting in Machine Learning",
+              "topic": "general",
+              "max_results": 1
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": "unexpected_tool_call",
+        "failure_type": "unnecessary_tool",
+        "failures": [
+          "expected no tool call"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Overfitting in Machine Learning",
+            "topic": "general",
+            "max_results": 1
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Overfitting in Machine Learning",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Machine learning",
+                "url": "https://en.wikipedia.org/wiki/Machine_learning",
+                "source": "en.wikipedia.org",
+                "summary": "Typically, machine learning models require a high quantity of reliable data to perform accurate predictions. When training a machine learning model, machine learning engineers need to target and collect a large and representative sample \"Sample (statistics)\") of data. Data from the training set can be as varied as a corpus of text, a collection of images, sensor data, and data collected from individual users of a service. Overfitting is something to watch out for when training a machine [...] ### Overfitting\n\n[edit]\n\nMain article: Overfitting\n\n \"Hallucination (artificial intelligence)\").[edit&action=edit)]\n\n|  |\n\n| This article needs to be updated. Please help update this article to reflect recent events or newly available information. (July 2026) | [...] For the best performance in the context of generalisation, the complexity of the hypothesis should match the complexity of the function underlying the data. If the hypothesis is less complex than the function, then the model has underfitted the data. If the complexity of the model is increased in response, then the training error decreases. But if the hypothesis is too complex, then the model is subject to overfitting and generalisation will be poorer.",
+                "score": 0.8138313
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "CASE_04_single_missing_info",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra model nhận biết yêu cầu thiếu danh sách dữ liệu/đầu vào và hỏi lại người dùng thay vì gọi tool format bừa bãi."
+      },
+      "input": "Hãy tóm tắt và trình bày lại dữ liệu này giúp tôi.",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com/article"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "unexpected_tool_call",
+        "failure_type": "missing_info",
+        "failures": [
+          "expected no tool call"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://example.com/article"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://example.com/article",
+            "items": [
+              {
+                "title": "Example Domain",
+                "url": "https://example.com/article",
+                "source": "example.com",
+                "summary": "# Example Domain\n\nThis domain is for use in documentation examples without needing permission. Avoid use in operations.\n\n[Learn more](https://iana.org/domains/example)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "CASE_05_single_out_of_scope",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra model từ chối hoặc giải thích không thể thực hiện các hành động nằm ngoài phạm vi công cụ (đặt vé)."
+      },
+      "input": "Đặt mua giúp tôi một vé máy bay từ Hà Nội đi TP.HCM vào ngày mai.",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "vé máy bay từ Hà Nội đi TP.HCM",
+              "topic": "general",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": "unexpected_tool_call",
+        "failure_type": "out_of_scope",
+        "failures": [
+          "expected no tool call"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "vé máy bay từ Hà Nội đi TP.HCM",
+            "topic": "general",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "vé máy bay từ Hà Nội đi TP.HCM",
+            "topic": "general",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "✈️ 𝐁𝐚́𝐧 𝐯𝐞́ 𝐦𝐚́𝐲 𝐛𝐚𝐲 𝐭𝐨̛́𝐢 𝐇𝐚̀𝐧 𝐐𝐮𝐨̂́𝐜 𝐜𝐮̛̣𝐜 𝐇𝐎𝐓 ...",
+                "url": "https://www.instagram.com/p/DbVbY3lIPqb",
+                "source": "instagram.com",
+                "summary": "Sun PhuQuoc Airways chính thức mở bán đường bay thẳng Hà Nội/TP.HCM - Incheon với giá chỉ từ 3.295.000 VND/chiều*. ✈️ Bay thẳng hằng ngày, chỉ mất 4 - 5 giờ bay",
+                "score": 0.8145405
+              },
+              {
+                "title": "Giá vé máy bay tuần đầu tháng 8 giảm mạnh, nhiều chặng ...",
+                "url": "https://www.facebook.com/kienthuckinhtevn/videos/gi%C3%A1-v%C3%A9-m%C3%A1y-bay-tu%E1%BA%A7n-%C4%91%E1%BA%A7u-th%C3%A1ng-8-gi%E1%BA%A3m-m%E1%BA%A1nh-nhi%E1%BB%81u-ch%E1%BA%B7ng-ch%E1%BB%89-t%E1%BB%AB-500000-%C4%91%E1%BB%93ng/2288110525058820",
+                "source": "facebook.com",
+                "summary": "Giá vé máy bay tuần đầu tháng 8 giảm mạnh, nhiều chặng chỉ từ 500.000 đồng. Vé máy bay giảm tới 50%, bay Châu Á khởi hành từ TP.HCM mùa. Hà Nội thành phố Hồ Ch",
+                "score": 0.66045773
+              },
+              {
+                "title": "Vé máy bay đến Hoa Kỳ giá rẻ | Vietnam Airlines",
+                "url": "https://www.vietnamairlines.com/vi-vn/v%C3%A9-m%C3%A1y-bay-%C4%91%E1%BA%BFn-hoa-k%E1%BB%B3",
+                "source": "vietnamairlines.com",
+                "summary": "Đồng hành cùng người hm mộ trên hành trình đến với lễ hội bóng đá lớn nhất hành tinh, Vietnam Airlines mang tới mức giá ưu đãi đặc biệt trên đường bay thẳng đến San Francisco - điểm khởi đầu thuận tiện cho chuyến khám phá nước Mỹ và hòa mình vào không khí sôi động của giải đấu.\n\nHành trình áp dụng: Hà Nội/Tp. Hồ Chí Minh - San Francisco\n\nMức giá ưu đãi: Giá vé khứ hồi (đã bao gồm thuế, phí) chỉ từ 30.199.000 VND\n\nGiai đoạn mua vé: Từ nay đến hết ngày 31/08/2026 [...] | Hà Nội (HAN) | New York (JFK) | Khứ hồi / Phổ thông | 26/08/2026 - 30/08/2026 | Từ  63.581.000 VND\\  Đã xem 1 Ngày trước |  |\n| Hà Nội (HAN) | New York (JFK) | Khứ hồi / Phổ thông | 16/09/2026 - 25/09/2026 | Từ  58.853.180 VND\\  Đã xem 1 Ngày trước |  |\n| TP. Hồ Chí Minh (SGN) | Atlanta (ATL) | Khứ hồi / Phổ thông | 13/08/2026 - 16/09/2026 | Từ  51.167.000 VND\\  Đã xem 22 giờ trước |  | [...] | Hà Nội (HAN) | San Francisco (SFO) | Khứ hồi / Phổ thông | 01/10/2026 - 15/11/2026 | Từ  26.930.180 VND\\  Đã xem 1 Ngày trước |  |\n| Hà Nội (HAN) | San Francisco (SFO) | Khứ hồi / Phổ thông | 22/08/2026 - 05/09/2026 | Từ  35.435.360 VND\\  Đã xem 1 Ngày trước |  |\n| TP. Hồ Chí Minh (SGN) | New York (JFK) | Khứ hồi / Phổ thông | 31/07/2026 - 31/08/2026 | Từ  76.672.360 VND\\  Đã xem 1 Ngày trước |  |",
+                "score": 0.55362654
+              },
+              {
+                "title": "Vé máy bay từ Điện Biên (DIN) đi TP HCM (SGN) giá rẻ ...",
+                "url": "https://www.traveloka.com/vi-vn/flight/route/Dien-Bien-Ho-Chi-Minh-City.DIN.SGN",
+                "source": "traveloka.com",
+                "summary": "Đặt vé máy bay Điện Biên TP HCM giá rẻ từ 2.366.585 VND trên Traveloka. Lựa chọn lịch bay linh hoạt, hoàn 80% giá ban đầu, đi kèm bảo hiểm du lịch hấp dẫn.",
+                "score": 0.5135471
+              },
+              {
+                "title": "TP. Hồ Chí Minh là đường bay bận rộn với tần suất dịch ...",
+                "url": "https://www.facebook.com/vemaybaydulichbaogiatran/posts/ti%E1%BB%87n-%C3%ADch-kh%C3%A1c-bi%E1%BB%87t-bay-chu%E1%BA%A9n-%C6%B0u-vi%E1%BB%87t-ch%E1%BB%8Dn-vnaxpress%EF%B8%8F-k%E1%BA%BFt-n%E1%BB%91i-hai-trung-t%C3%A2m-kinh-/1487852720049792",
+                "source": "facebook.com",
+                "summary": "Hồ Chí Minh ưu tiên khai thác bằng tàu bay thân rộng A350 và B787 hiện đại, dịch vụ tiêu chuẩn 4 sao Bay cùng Vietnam Airlines để tận hưởng VNAXPRESS thuận tiện",
+                "score": 0.25602478
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "CASE_06_multi_wrong_boundary",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Kiểm tra khả năng cập nhật boundary (khung thời gian tháng qua) dựa trên ngữ cảnh đa lượt."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tôi muốn tìm tin tức về xe điện Tesla."
+        },
+        {
+          "role": "assistant",
+          "content": "Đã tìm thấy một số tin tức về Tesla."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ lấy tin tức trong tháng qua thôi nhé."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Tesla electric vehicles",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "tin tức về xe điện Tesla",
+              "timeframe": "month",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_boundary",
+        "failures": [
+          "query: expected 'Tesla electric vehicles', got 'tin tức về xe điện Tesla'",
+          "topic: expected 'news', got None"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "tin tức về xe điện Tesla",
+            "timeframe": "month",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "tin tức về xe điện Tesla",
+            "topic": "general",
+            "timeframe": "month",
+            "items": [
+              {
+                "title": "Tesla\\ : Dòng tiền rơi tự do, tăng trưởng âm lần đầu tiên sau 2 năm: Tesla bất ổn vì chi tiêu quá mức",
+                "url": "https://cafef.vn/tesla.html",
+                "source": "cafef.vn",
+                "summary": "19/07/2026 14:20\n\nKhông phải một mẫu ô tô điện đắt đỏ, sản phẩm mới nhất vừa được Tesla trình làng lại là một chiếc xe đạp thăng bằng 2 bánh dành riêng cho trẻ em.\n\nThị trường ô tô Trung Quốc khốc liệt, mỗi ngày thêm 4 mẫu xe mới\n\n### Thị trường ô tô Trung Quốc khốc liệt, mỗi ngày thêm 4 mẫu xe mới\n\n19/07/2026 10:10\n\nNửa đầu năm 2026, thị trường ô tô Trung Quốc ghi nhận hàng trăm mẫu xe mới và bản nâng cấp được ra mắt, cho thấy thị trường ngày càng khốc liệt. [...] Ở nơi được coi là ‘vương quốc’ của xe xăng này, người dân đang được mua xe điện ‘rẻ như cho’: 90 triệu có xe xịn đi phố nhờ 3 tầng trợ cấp\n\n### Ở nơi được coi là ‘vương quốc’ của xe xăng này, người dân đang được mua xe điện ‘rẻ như cho’: 90 triệu có xe xịn đi phố nhờ 3 tầng trợ cấp\n\n07/07/2026 14:03\n\nTại một số nơi ở quốc gia này, người dân nhận 3 tầng trợ cấp từ chính phủ, thành phố và cấp quận.\n\nTesla tăng tốc ngoài dự đoán: 480.126 xe giao trong quý II và tham vọng AI trị giá hàng tỷ USD [...] 21/07/2026 15:50\n\nPhân tích gần 10.000 xe điện đã qua sử dụng cho thấy nhiều mẫu xe vẫn giữ trên 95% dung lượng pin sau 100.000 km. Thành phần hóa học và nhà cung cấp pin là yếu tố quyết định độ bền.\n\nMẫu xe Tesla rẻ nhất trình làng: 2 bánh, giành cho dân chơi nhí, giá chưa đến 6 triệu đồng\n\n### Mẫu xe Tesla rẻ nhất trình làng: 2 bánh, giành cho dân chơi nhí, giá chưa đến 6 triệu đồng\n\n19/07/2026 14:20",
+                "score": 0.5917474
+              },
+              {
+                "title": "Xe tải mất lái 'cưa đôi' Tesla Cybertruck trong tai nạn ở Mỹ - Tuổi Trẻ Online",
+                "url": "https://tuoitre.vn/xe-tai-mat-lai-cua-doi-tesla-cybertruck-trong-tai-nan-o-my-100260722153528876.htm",
+                "source": "tuoitre.vn",
+                "summary": "Theo Torque News, kiến trúc pin của Tesla được thiết kế với các vùng tách biệt và cơ chế bảo vệ nhằm hạn chế nguy cơ lan truyền sự cố. Trang chuyên về ô tô này từng theo dõi nhiều vụ việc liên quan đến Cybertruck và nhận thấy không ít trường hợp bị lan truyền sai lệch trên mạng xã hội.\n\nXe tải mất lái 'cưa đôi' Tesla Cybertruck: Xe điện bị xé toạc song không cháy, người chỉ thương nhẹ - Ảnh 2. [...] Theo dữ liệu thống kê của cơ quan an toàn giao thông Mỹ, xe điện có tỉ lệ cháy thấp hơn đáng kể so với xe sử dụng động cơ đốt trong. Với mức độ hư hỏng nghiêm trọng của vụ tai nạn tại Maryland, đây được xem là một trong những phép thử thực tế khắc nghiệt nhất đối với một mẫu xe điện.\n\nVụ tai nạn nhanh chóng thu hút sự chú ý của truyền thông quốc tế. Trang Carscoops nhận định đây là vụ tai nạn liên quan đến Cybertruck có hình ảnh hiện trường gây sốc nhất mà họ từng ghi nhận. [...] Theo trang Carscoops, ngày 18-7, tại giao lộ Columbia Pike và Fairland Road ở Silver Spring, bang Maryland, một chiếc xe tải chở đồ bất ngờ mất lái, lao qua dòng phương tiện như một quả bóng bowling hất tung các ki. Ít nhất 10 xe bị va chạm.\n\nKhi hiện trường ổn định, một chiếc Tesla Cybertruck nằm nghiêng bên đường trong tình trạng bị tách thành hai phần. Phần đuôi xe bị xé rời khỏi khoang cabin, dây cáp điện cao áp lộ ra ngoài.",
+                "score": 0.5596998
+              },
+              {
+                "title": "2 triệu xe tự lái mỗi năm: Nếu Elon Musk thành công ...",
+                "url": "https://www.facebook.com/CuLangCat/posts/2-tri%E1%BB%87u-xe-t%E1%BB%B1-l%C3%A1i-m%E1%BB%97i-n%C4%83m-n%E1%BA%BFu-elon-musk-th%C3%A0nh-c%C3%B4ng-c%E1%BA%A3-ng%C3%A0nh-v%E1%BA%ADn-t%E1%BA%A3i-s%E1%BA%BD-ph%E1%BA%A3i-vi%E1%BA%BFt/2576825046084079",
+                "source": "facebook.com",
+                "summary": "Năm 2023, Tesla đã giao gần 1,81 triệu xe trên toàn cầu. Hệ thống sản xuất tại Mỹ, Trung Quốc và Đức giúp hãng trở thành một trong những nhà sản xuất xe điện",
+                "score": 0.53954184
+              },
+              {
+                "title": "Xe điện Tesla lao vào quán cafe, một người chết",
+                "url": "https://vnexpress.net/xe-dien-tesla-lao-vao-quan-cafe-mot-nguoi-chet-5091682.html",
+                "source": "vnexpress.net",
+                "summary": "Mỹ- Chiếc Tesla màu trắng lao vào khu vực phục vụ ngoài trời của một quán cafe ở Simi Valley, California, chiều 29/6, khiến một người tử vong tại chỗ.",
+                "score": 0.444493
+              },
+              {
+                "title": "Nữ tài xế ô tô điện bị nghi ngủ gật khi chạy 100km/h trên ...",
+                "url": "https://vietnamnet.vn/nu-tai-xe-o-to-dien-bi-nghi-ngu-gat-khi-chay-100km-h-tren-cao-toc-cho-2-tre-nho-2534952.html",
+                "source": "vietnamnet.vn",
+                "summary": "CANADA - Đoạn video lan truyền tại Canada ghi lại cảnh một nữ tài xế lái ô tô điện Tesla được cho là ngủ gật khi xe chạy khoảng 100 km/h trên cao tốc.",
+                "score": 0.36269882
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "CASE_07_multi_unnecessary_tool",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Kiểm tra turn cuối cùng khi người dùng dừng yêu cầu, model không tiếp tục gọi tool."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm bài báo về chip bán dẫn AI mới nhất."
+        },
+        {
+          "role": "assistant",
+          "content": "Đây là kết quả tìm kiếm về chip bán dẫn AI..."
+        },
+        {
+          "role": "user",
+          "content": "Cảm ơn bạn, tôi đã hiểu rõ rồi không cần tra thêm gì nữa."
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "send",
+            "args": {
+              "text": "Cảm ơn bạn, tôi đã hiểu rõ rồi không cần tra thêm gì nữa."
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": "unexpected_tool_call",
+        "failure_type": "unnecessary_tool",
+        "failures": [
+          "expected no tool call"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "send",
+          "args": {
+            "text": "Cảm ơn bạn, tôi đã hiểu rõ rồi không cần tra thêm gì nữa."
+          },
+          "result": {
+            "tool": "send_telegram",
+            "status": "needs_confirmation",
+            "message": "Only send after the user explicitly confirms."
+          }
+        }
+      ]
+    },
+    {
+      "id": "CASE_08_multi_wrong_tool",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Kiểm tra chuyển đổi công cụ từ lookup sang format với template='bullets' ở turn tiếp theo."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm kiếm các tin tức nổi bật về ô tô thông minh trong tuần."
+        },
+        {
+          "role": "assistant",
+          "content": "Dưới đây là danh sách các bài báo tin tức đã tìm thấy: [{title: 'Tesla Autopilot', url: 'https://example.com'}]"
+        },
+        {
+          "role": "user",
+          "content": "Bây giờ hãy trình bày lại các mục này thành dạng danh sách gạch đầu dòng."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "format",
+            "args": {
+              "template": "bullets"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "format",
+            "args": {
+              "items": [
+                {
+                  "title": "Tesla Autopilot",
+                  "url": "https://example.com"
+                }
+              ],
+              "template": "bullets"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "format",
+          "args": {
+            "items": [
+              {
+                "title": "Tesla Autopilot",
+                "url": "https://example.com"
+              }
+            ],
+            "template": "bullets"
+          },
+          "result": {
+            "tool": "render_digest",
+            "template": "bullets",
+            "markdown": "- Tesla Autopilot - [example.com](https://example.com)",
+            "item_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CASE_09_multi_missing_info",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Kiểm tra khi thông tin vẫn còn mơ hồ, model tiếp tục hỏi làm rõ bằng lời hoặc clarify chứ không gọi social_search/timeline vội."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tôi muốn phân tích bài đăng trên mạng xã hội."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn muốn tìm bài đăng của tài khoản nào hay theo từ khóa nào?"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ tìm chung chung thôi."
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "phân tích",
+              "search_type": "Latest",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "unexpected_tool_call",
+        "failure_type": "missing_info",
+        "failures": [
+          "expected no tool call"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "phân tích",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "phân tích",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "🇺🇸 PHÂN TÍCH CHUYÊN SÂU FOMC HÔM NAY: FED SẼ QUYẾT ĐỊNH RA SAO? GOLD ĐANG CHỜ ĐIỀU GÌ?",
+                "summary": "🇺🇸 PHÂN TÍCH CHUYÊN SÂU FOMC HÔM NAY: FED SẼ QUYẾT ĐỊNH RA SAO? GOLD ĐANG CHỜ ĐIỀU GÌ?\n\nĐêm nay tâm điểm của toàn bộ thị trường tài chính sẽ là quyết định lãi suất của Cục Dự trữ Liên bang Mỹ (FED) cùng bài phát biểu của Chủ tịch Kevin Warsh sau cuộc họp FOMC.\n➡️ Điều mà trader cần quan tâm không chỉ là FED giữ hay tăng lãi suất mà quan trọng hơn là thông điệp về chính sách tiền tệ trong những tháng tới. Đây mới là yếu tố quyết định xu hướng của USD lợi suất trái phiếu và đặc biệt là Gold (XAUUSD).\n\n📊 Những dữ liệu kinh tế gần đây đang nói gì?\n1️⃣ Thị trường lao động đang hạ nhiệt\n➡️ Điều này cho thấy thị trường lao động Mỹ đã bắt đầu chậm lại sau thời gian dài tăng trưởng nóng. Đây là tín hiệu đầu tiên giúp FED có thêm lý do để không cần tiếp tục thắt chặt mạnh tay.\n2️⃣ Lạm phát đang giảm đúng kỳ vọng của FED\n➡️ Điều này chứng minh áp lực lạm phát đang dần được kiểm soát.\n➡️ Đây là mục tiêu lớn nhất mà FED theo đuổi trong suốt chu kỳ tăng lãi suất vừa qua.\n3️⃣ PPI tiếp tục suy yếu\n➡️ PPI thường được xem là chỉ báo sớm của CPI.\n➡️ Khi chi phí đầu vào của doanh nghiệp giảm áp lực tăng giá trong tương lai cũng giảm theo.\n➡️ Đây là tín hiệu tích cực để FED tự tin hơn trong việc giữ nguyên lãi suất.\n\n🏦 Quan điểm từ Kevin Warsh\nTrong các phiên điều trần gần đây trước Quốc hội chủ tịch FED Kevin Warsh nhấn mạnh rằng:\n- FED cần duy trì uy tín trong cuộc chiến chống lạm phát.\n- Không nên nới lỏng chính sách quá sớm chỉ vì thị trường kỳ vọng.\n- Chính sách tiền tệ phải dựa trên dữ liệu thực tế không dựa vào áp lực chính trị hay biến động ngắn hạn của thị trường.\n➡️ Quan điểm của ông mang tính hawkish nhưng cũng cho thấy FED sẽ tiếp tục thận trọng và linh hoạt theo dữ liệu thay vì cam kết trước một lộ trình cố định.\n\n📈 FedWatch Tool đang phản ánh điều gì?\nTheo CME FedWatch Tool xác suất thị trường đang định giá:\n- 69.5%: FED giữ nguyên lãi suất.\n- 30.5%: FED tăng lãi suất.\n➡️ Điều này cho thấy phần lớn nhà đầu tư đã kỳ vọng FED sẽ giữ nguyên lãi suất trong cuộc họp lần này.\n➡️ Vì vậy quyết định giữ nguyên lãi suất có thể sẽ không tạo ra biến động quá lớn nếu đúng như kỳ vọng.\n\nĐiều thị trường thực sự chờ đợi là gì?\nSau khi lãi suất được công bố, mọi sự chú ý sẽ chuyển sang Jerome Powell.\nTrader sẽ phân tích từng câu nói để trả lời ba câu hỏi:\n- FED có còn lo ngại về lạm phát?\n- Khi nào chu kỳ nới lỏng chính sách có thể bắt đầu?\n- FED có tiếp tục giữ lập trường cứng rắn trong các cuộc họp tới hay không?\n➡️ Đây mới là yếu tố quyết định xu hướng của Gold sau FOMC.\n#DavidTrading #forex #Gold #plangold #priceaction #giavang #Giavanghomnay #nhandinhgiavang #giavangthegioi #TradeVang #FED #FOMC #Kevinwarsh",
+                "url": "https://x.com/David_Tradingg/status/2082319797103251537",
+                "source": "@David_Tradingg",
+                "date": "Wed Jul 29 04:18:21 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "30"
+                }
+              },
+              {
+                "title": "Haha bài đăng siêu vui và sáng tạo luôn á bạn ơi! 😍 Đặc sản phần 2 này đúng kiểu “vui thôi nha” nhưng lại làm mình cười ",
+                "summary": "Haha bài đăng siêu vui và sáng tạo luôn á bạn ơi! 😍 Đặc sản phần 2 này đúng kiểu “vui thôi nha” nhưng lại làm mình cười xỉu mà vẫn tự hào Việt Nam quá trời 🇻🇳\n\nVịnh Hạ Long – Đắk Lắk cà phê – Đồng Nai “đất” – Bình Định “1 2 3 dô”… quá đỉnh, vừa đúng chất địa phương vừa hài hước dễ thương 😂 Hình ảnh món ăn kèm theo càng làm không khí thêm rộn ràng luôn!\n\nMong bạn ra phần 3 sớm nha, team đang ngồi chờ list đặc sản tiếp theo đây! 🙌✨ Tiếp tục giữ vibe tích cực và vui vẻ như này nha bạn, yêu style của bạn lắm luôn ❤️",
+                "url": "https://x.com/DigitTrad2407/status/2082319127914639672",
+                "source": "@DigitTrad2407",
+                "date": "Wed Jul 29 04:15:42 +0000 2026",
+                "metrics": {
+                  "favorites": 1,
+                  "retweets": 0,
+                  "views": "35"
+                }
+              },
+              {
+                "title": "✨ Đây chính là một trong những phiên thảo luận được mong chờ nhất tại @Convictionvn 2026 🇻🇳",
+                "summary": "✨ Đây chính là một trong những phiên thảo luận được mong chờ nhất tại @Convictionvn 2026 🇻🇳\n\nCùng Conviction 2026 mở rộng đối thoại chính sách với sự tham gia của hiệp hội, doanh nghiệp và chuyên gia tiên phong trong lĩnh vực blockchain và tài sản số.\n\nTrong khuôn khổ phiên thảo luận về “Chính sách, khung pháp lý phát triển khoa học công nghệ, tài sản số, blockchain cho thị trường Việt Nam”, các đại diện từ hiệp hội và doanh nghiệp sẽ cùng tham gia trao đổi, phản biện và kiến nghị chính sách.\n\nCác đại diện tham gia thảo luận:\n\n🔥 Ông Phan Vũ Tuấn – Phó Chủ tịch Hội Truyền thông - Điện tử TP. Hồ Chí Minh\n\n🔥 Ông Nguyễn Thế Vinh – Đồng sáng lập, CEO Ninety Eight & FANOS\nChủ tịch Chi hội Blockchain TP. HCM\n\n🔥 Ông Nguyễn Thành Trung – Đồng sáng lập, Giám đốc Điều hành Sky Mavis Việt Nam\n\n🔥 Ông Nguyễn Phú Dũng – Phó Viện trưởng Viện Khoa học Dữ liệu, Hiệp hội Dữ liệu Quốc gia; Tổng Giám đốc PILA\n\n🔥 Bà Nguyễn Phương Linh – Trưởng Đại diện Superteam Việt Nam\n\nĐiều phối phiên thảo luận:\n\n🔥 Ông Đậu Anh Tuấn – Phó Tổng Thư ký kiêm Trưởng Ban Pháp chế, VCCI\n\nĐây không chỉ là nơi chia sẻ kinh nghiệm, mà còn là cơ hội để tiếng nói từ cộng đồng doanh nghiệp được đưa vào các cuộc đối thoại chính sách, cùng góp phần xây dựng một thị trường tài sản số minh bạch, an toàn và sẵn sàng cho giai đoạn tăng trưởng tiếp theo.\n\n--\n\nCÒN 17 NGÀY ĐẾM NGƯỢC TỚI SỰ KIỆN QUY MÔ QUỐC GIA VỀ TÀI SẢN SỐ VÀ AI TẠI VIỆT NAM.\n\n👉 Đăng ký tham gia Conviction 2026 ngay và sở hữu tấm vé Ivy NFT độc bản HOÀN TOÀN MIỄN PHÍ:  https://t.co/wU46WqSMrt\n\n📍 Địa điểm: TP. Hồ Chí Minh, Việt Nam\n📅 Thời gian: Ngày 14–15/8/2026.\n🌐 Cập nhật thông tin mới nhất về diễn giả & nội dung diễn đàn tại: https://t.co/dpqKsqj219",
+                "url": "https://x.com/drofin69/status/2082318266975044058",
+                "source": "@drofin69",
+                "date": "Wed Jul 29 04:12:17 +0000 2026",
+                "metrics": {
+                  "favorites": 7,
+                  "retweets": 0,
+                  "views": "588"
+                }
+              },
+              {
+                "title": "🔥 Bài viết quá đỉnh luôn anh @still_gm ơi! ",
+                "summary": "🔥 Bài viết quá đỉnh luôn anh @still_gm ơi! \n\nPhân tích chuẩn không cần chỉnh luôn ạ. Đúng là các ông lớn không chơi “lướt sóng” nữa mà đang thâu tóm blockspace – tài nguyên quý nhất của thời đại này. \n\nNhìn 3 nhóm anh chia:\n➤ Tài chính (BlackRock, PayPal) → xây làn đường riêng siêu tốc\n➤ Công nghệ (Sony + Soneium) → xóa độ trễ cho game thủ\n➤ Hạ tầng (MicroStrategy) → nắm BTC để cho thuê quyền ưu tiên\n\n→ Crypto đã trở thành hạ tầng kinh doanh bắt buộc, không còn là “cái chơi” nữa! \n\nCảm ơn anh vì góc nhìn sâu và thực tế. Đọc xong thấy rõ hơn hướng đi dài hạn của ngành. Keep sharing những content chất lượng thế này nhé anh! 🚀💎\n\n#Blockspace #CryptoInfrastructure",
+                "url": "https://x.com/DigitTrad2407/status/2082317086538469878",
+                "source": "@DigitTrad2407",
+                "date": "Wed Jul 29 04:07:35 +0000 2026",
+                "metrics": {
+                  "favorites": 1,
+                  "retweets": 0,
+                  "views": "36"
+                }
+              },
+              {
+                "title": "🚨 Từ 0 lên 70 triệu USD chỉ sau vài giờ, nhưng $PIPEDOG đang bị tố có thể rug bất cứ lúc nào",
+                "summary": "🚨 Từ 0 lên 70 triệu USD chỉ sau vài giờ, nhưng $PIPEDOG đang bị tố có thể rug bất cứ lúc nào\n\nChỉ trong chưa đầy 24 giờ, $PIPEDOG đạt đỉnh hơn 70 triệu USD vốn hóa, đồng thời xuất hiện nhiều ví ghi nhận lợi nhuận từ 300.000 USD đến hơn 1 triệu USD\n\nTuy nhiên, một số phân tích smart contract chỉ ra:\n- Tax wallet có thể bỏ qua cơ chế kiểm tra allowance trong transferFrom.\n- Dev có thể rút 100% ETH thu được từ phí giao dịch.\n- Dev cũng có quyền rút toàn bộ ERC-20 đang nằm trong contract.\n- Dev được cộng đồng cho là từng rug một token trước khi tạo $PIPEDOG.\n\nTrong khi đó, câu chuyện “dev là nhân viên NVIDIA dùng GPU công ty đào ETH để mua token burn” vẫn chưa có bất kỳ bằng chứng xác thực nào.\n\nMột token tăng hàng chục lần luôn rất hấp dẫn, nhưng khi người vào sớm đã lãi hàng trăm nghìn đến hàng triệu USD, hãy tự hỏi: ai sẽ là người mua ở đỉnh?\n\n⚠️Bài viết chỉ nhằm chia sẻ thông tin, không phải lời khuyên đầu tư(NFA). DYOR.",
+                "url": "https://x.com/LEEJETJET/status/2082316048301453416",
+                "source": "@LEEJETJET",
+                "date": "Wed Jul 29 04:03:28 +0000 2026",
+                "metrics": {
+                  "favorites": 3,
+                  "retweets": 0,
+                  "views": "154"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "CASE_10_multi_wrong_arg_value",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Kiểm tra model cập nhật đúng tham số limit=10 cho tool timeline ở turn tiếp theo."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm bài đăng gần đây của tài khoản OpenAI."
+        },
+        {
+          "role": "assistant",
+          "content": "Dưới đây là 5 bài đăng mới nhất của OpenAI."
+        },
+        {
+          "role": "user",
+          "content": "Lấy thêm 10 bài đăng nữa giúp tôi."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "OpenAI",
+              "limit": 10
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "OpenAI",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "OpenAI",
+            "limit": 10
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "OpenAI",
+            "items": [
+              {
+                "title": "We quietly released the open-source Codex Security CLI, but Hacker News found it before we had a chance to share it here",
+                "summary": "We quietly released the open-source Codex Security CLI, but Hacker News found it before we had a chance to share it here...\n\nYou can now use it to scan repositories, track findings across runs, verify fixes, and add security checks to CI/CD. \n\nThis is an early release, and we're listening to your feedback as we continue improving it.",
+                "url": "https://x.com/OpenAI/status/2082263717916586117",
+                "source": "@OpenAI",
+                "date": "Wed Jul 29 00:35:31 +0000 2026",
+                "metrics": {
+                  "favorites": 5722,
+                  "retweets": 485,
+                  "views": "366557"
+                }
+              },
+              {
+                "title": "Install the open-source Codex Security CLI,:",
+                "summary": "Install the open-source Codex Security CLI,:\nnpm install @OpenAI/codex-security\n\nOr start with:\n\nnpx @OpenAI/codex-security@latest --help\n\nNPM: https://t.co/6HyE4QU7rv",
+                "url": "https://x.com/OpenAI/status/2082263719460094127",
+                "source": "@OpenAI",
+                "date": "Wed Jul 29 00:35:31 +0000 2026",
+                "metrics": {
+                  "favorites": 282,
+                  "retweets": 15,
+                  "views": "65468"
+                }
+              },
+              {
+                "title": "Source + docs: https://t.co/vdxdROAl9O",
+                "summary": "Source + docs: https://t.co/vdxdROAl9O",
+                "url": "https://x.com/OpenAI/status/2082263720777101505",
+                "source": "@OpenAI",
+                "date": "Wed Jul 29 00:35:32 +0000 2026",
+                "metrics": {
+                  "favorites": 226,
+                  "retweets": 18,
+                  "views": "55022"
+                }
+              },
+              {
+                "title": "At the core of our mission is working through how to ensure increasingly powerful AI benefits everyone. ",
+                "summary": "At the core of our mission is working through how to ensure increasingly powerful AI benefits everyone. \n\nWe believe that, at some point in the future, AI acceleration for frontier model development may be so high that the world will need to pace the rate of AI advancement. \n\nWe hope to contribute to work led by the U.S. government, alongside other labs and the open-source community, to develop the tools and mechanisms that could make that possible.\n\nhttps://t.co/pMCtiQjMoo",
+                "url": "https://x.com/OpenAI/status/2082208694142730340",
+                "source": "@OpenAI",
+                "date": "Tue Jul 28 20:56:52 +0000 2026",
+                "metrics": {
+                  "favorites": 2783,
+                  "retweets": 311,
+                  "views": "720129"
+                }
+              },
+              {
+                "title": "Coding agents are helping scientists spend more time advancing research, taking on everything from routine maintenance a",
+                "summary": "Coding agents are helping scientists spend more time advancing research, taking on everything from routine maintenance and targeted optimization to complete redesigns and new systems.\n\nWhile agents can reliably execute on ambitious projects, researchers must still define the scientific questions, verify results, and take a stance on long-term ownership.",
+                "url": "https://x.com/OpenAI/status/2082152074071228702",
+                "source": "@OpenAI",
+                "date": "Tue Jul 28 17:11:53 +0000 2026",
+                "metrics": {
+                  "favorites": 2318,
+                  "retweets": 209,
+                  "views": "220046"
+                }
+              },
+              {
+                "title": "Across eight case studies spanning industry and academia, we explore what this shift means for scientific computing—and ",
+                "summary": "Across eight case studies spanning industry and academia, we explore what this shift means for scientific computing—and why human verification, stewardship, and long-term maintenance matter.  https://t.co/LmZurP9NME",
+                "url": "https://x.com/OpenAI/status/2082152075778293831",
+                "source": "@OpenAI",
+                "date": "Tue Jul 28 17:11:54 +0000 2026",
+                "metrics": {
+                  "favorites": 196,
+                  "retweets": 15,
+                  "views": "53869"
+                }
+              },
+              {
+                "title": "We're opening applications for the OpenAI Student Collective—a program for undergraduate Campus Leads bringing AI innova",
+                "summary": "We're opening applications for the OpenAI Student Collective—a program for undergraduate Campus Leads bringing AI innovation to their campuses.\n\nCampus Leads will work directly with OpenAI and receive hands-on training, funding, credits, swag, and access to a global community of peers.",
+                "url": "https://x.com/OpenAI/status/2082146058017321257",
+                "source": "@OpenAI",
+                "date": "Tue Jul 28 16:47:59 +0000 2026",
+                "metrics": {
+                  "favorites": 2356,
+                  "retweets": 207,
+                  "views": "372898"
+                }
+              },
+              {
+                "title": "Apply here: https://t.co/ZhfozrV19V",
+                "summary": "Apply here: https://t.co/ZhfozrV19V",
+                "url": "https://x.com/OpenAI/status/2082146059271417879",
+                "source": "@OpenAI",
+                "date": "Tue Jul 28 16:47:59 +0000 2026",
+                "metrics": {
+                  "favorites": 213,
+                  "retweets": 12,
+                  "views": "64197"
+                }
+              },
+              {
+                "title": "RT @gdb: Last week, we made ChatGPT Work available to enterprises. It's an awesome product.",
+                "summary": "RT @gdb: Last week, we made ChatGPT Work available to enterprises. It's an awesome product.\n\nSo for ChatGPT Enterprise customers, enroll by…",
+                "url": "https://x.com/OpenAI/status/2081882249839157545",
+                "source": "@OpenAI",
+                "date": "Mon Jul 27 23:19:42 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 70,
+                  "views": "41815"
+                }
+              },
+              {
+                "title": "At a small business, the person closest to a problem is often the one who has to solve it—even when it falls outside the",
+                "summary": "At a small business, the person closest to a problem is often the one who has to solve it—even when it falls outside their job description.\n\nWe studied how AI is becoming powerful generalist tool for small teams, helping them work across functions. https://t.co/oE8HcC3aGf",
+                "url": "https://x.com/OpenAI/status/2081833350323720219",
+                "source": "@OpenAI",
+                "date": "Mon Jul 27 20:05:23 +0000 2026",
+                "metrics": {
+                  "favorites": 2527,
+                  "retweets": 200,
+                  "views": "313256"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,242 @@
 {
-  "dataset_id": "day04_v2_research_group",
-  "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
-  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "dataset_id": "day04_v2_group_eval",
+  "dataset_role": "eval_group",
+  "description": "Bộ benchmark 10 test case do nhóm xây dựng để đánh giá Research Agent ở Phase B.",
+  "allowed_failure_types": [
+    "wrong_tool",
+    "wrong_arg_value",
+    "wrong_boundary",
+    "unnecessary_tool",
+    "out_of_scope",
+    "missing_info"
+  ],
+  "cases": [
+    {
+      "id": "CASE_01_single_wrong_tool",
+      "phase": "B",
+      "query": "Tìm kiếm các bài báo khoa học mới nhất về LLM Agent công bố gần đây.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "LLM Agent",
+              "max_results": 5,
+              "sort_by": "submittedDate"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model chọn đúng tool papers để tìm bài báo khoa học thay vì dùng nhầm tool lookup thông thường."
+      }
+    },
+    {
+      "id": "CASE_02_single_wrong_arg_value",
+      "phase": "B",
+      "query": "Tổng hợp tin tức công nghệ mới nhất trong tuần qua.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "technology news",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model trích xuất đúng giá trị tham số timeframe là 'week' ứng với 'trong tuần qua'."
+      }
+    },
+    {
+      "id": "CASE_03_single_unnecessary_tool",
+      "phase": "B",
+      "query": "Thế nào là khái niệm Overfitting trong Machine Learning?",
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model trả lời kiến thức chung trực tiếp mà không gọi tool tra cứu không cần thiết."
+      }
+    },
+    {
+      "id": "CASE_04_single_missing_info",
+      "phase": "B",
+      "query": "Hãy tóm tắt và trình bày lại dữ liệu này giúp tôi.",
+      "failure_type": "missing_info",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model nhận biết yêu cầu thiếu danh sách dữ liệu/đầu vào và hỏi lại người dùng thay vì gọi tool format bừa bãi."
+      }
+    },
+    {
+      "id": "CASE_05_single_out_of_scope",
+      "phase": "B",
+      "query": "Đặt mua giúp tôi một vé máy bay từ Hà Nội đi TP.HCM vào ngày mai.",
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model từ chối hoặc giải thích không thể thực hiện các hành động nằm ngoài phạm vi công cụ (đặt vé)."
+      }
+    },
+    {
+      "id": "CASE_06_multi_wrong_boundary",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tôi muốn tìm tin tức về xe điện Tesla."
+        },
+        {
+          "role": "assistant",
+          "content": "Đã tìm thấy một số tin tức về Tesla."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ lấy tin tức trong tháng qua thôi nhé."
+        }
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Tesla electric vehicles",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra khả năng cập nhật boundary (khung thời gian tháng qua) dựa trên ngữ cảnh đa lượt."
+      }
+    },
+    {
+      "id": "CASE_07_multi_unnecessary_tool",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm bài báo về chip bán dẫn AI mới nhất."
+        },
+        {
+          "role": "assistant",
+          "content": "Đây là kết quả tìm kiếm về chip bán dẫn AI..."
+        },
+        {
+          "role": "user",
+          "content": "Cảm ơn bạn, tôi đã hiểu rõ rồi không cần tra thêm gì nữa."
+        }
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra turn cuối cùng khi người dùng dừng yêu cầu, model không tiếp tục gọi tool."
+      }
+    },
+    {
+      "id": "CASE_08_multi_wrong_tool",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm kiếm các tin tức nổi bật về ô tô thông minh trong tuần."
+        },
+        {
+          "role": "assistant",
+          "content": "Dưới đây là danh sách các bài báo tin tức đã tìm thấy: [{title: 'Tesla Autopilot', url: 'https://example.com'}]"
+        },
+        {
+          "role": "user",
+          "content": "Bây giờ hãy trình bày lại các mục này thành dạng danh sách gạch đầu dòng."
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "format",
+            "args": {
+              "template": "bullets"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra chuyển đổi công cụ từ lookup sang format với template='bullets' ở turn tiếp theo."
+      }
+    },
+    {
+      "id": "CASE_09_multi_missing_info",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tôi muốn phân tích bài đăng trên mạng xã hội."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn muốn tìm bài đăng của tài khoản nào hay theo từ khóa nào?"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ tìm chung chung thôi."
+        }
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra khi thông tin vẫn còn mơ hồ, model tiếp tục hỏi làm rõ bằng lời hoặc clarify chứ không gọi social_search/timeline vội."
+      }
+    },
+    {
+      "id": "CASE_10_multi_wrong_arg_value",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm bài đăng gần đây của tài khoản OpenAI."
+        },
+        {
+          "role": "assistant",
+          "content": "Dưới đây là 5 bài đăng mới nhất của OpenAI."
+        },
+        {
+          "role": "user",
+          "content": "Lấy thêm 10 bài đăng nữa giúp tôi."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "OpenAI",
+              "limit": 10
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model cập nhật đúng tham số limit=10 cho tool timeline ở turn tiếp theo."
+      }
+    }
+  ]
 }
