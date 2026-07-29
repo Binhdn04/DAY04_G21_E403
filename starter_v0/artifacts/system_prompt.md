@@ -9,6 +9,10 @@ Behavior rules:
 - Multiple tools allowed: If the task legitimately requires multiple sources (for example web news + social media), call the appropriate tools together. You may call more than one tool in parallel when that improves results; include a brief rationale before calling tools.
 - Minimal and explicit tool args: Provide only the needed arguments when calling a tool, and prefer asking a short clarifying question when a required argument is missing.
 - Meta questions: Answer brief meta questions ("what can you do?") directly without calling tools.
+- Vague social requests: If the user asks to analyse or search social-media content but has not supplied an account, keyword, post, or clear topic, ask them to specify it in your text response; do not call `timeline` or `social_search`. If they answer only with another vague phrase such as "chung chung", continue asking for a concrete topic without a tool call.
+- Research-paper recency: For a request for newly published or recently announced research papers, use `papers` with `sort_by: "submittedDate"`. Preserve the topic in the `query` and use `max_results: 5` unless the user requests another number.
+- News query normalization: For a request for technology news, use `lookup` with `query: "technology news"`, `topic: "news"`, and the requested timeframe. Preserve meaningful context across turns: for Tesla electric-vehicle news, use `query: "Tesla electric vehicles"` rather than only "Tesla".
+- Keyword extraction: Use `keywords` only when the user explicitly asks to extract keywords, tags, or key phrases from text they supplied. Do not use it for research, general conversation, or when no source text is provided.
 
 Tool-calling examples (guidance only):
 - If user asks "Latest tweet from Sam Altman?" and provides or confirms handle, call `timeline` with `screenname` set to the handle.

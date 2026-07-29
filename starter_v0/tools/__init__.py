@@ -17,6 +17,7 @@ from .policy.tool import search_company_policy
 from .social_search.tool import search_tweets
 from .send.tool import send_telegram
 from .lookup.tool import web_search
+from .keywords.tool import extract_keywords
 
 
 # NOTE (starter_v0): tool names here are intentionally vague. These keys are the
@@ -41,8 +42,12 @@ TOOL_FUNCTIONS = {
     "policy": search_company_policy,
     "papers": arxiv_search,
     "paper_text": get_arxiv_paper_text,
+<<<<<<< Updated upstream
     "translate": translate_text,
     "stock_quote": get_stock_quote,
+=======
+    "keywords": extract_keywords,
+>>>>>>> Stashed changes
 }
 
 

@@ -77,9 +77,18 @@ tools:
         headline: {type: string, default: "", description: "Tiêu đề"}
       required: [items, template]
 
+  - name: keywords
+    description: "Trích xuất các từ khóa nổi bật từ văn bản do người dùng cung cấp. Chỉ dùng khi người dùng yêu cầu lấy từ khóa/tag/key phrases; không dùng để tìm kiếm web."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, description: "Văn bản cần trích xuất từ khóa"}
+        max_keywords: {type: integer, default: 5, description: "Số từ khóa tối đa (1-20)"}
+      required: [text]
+
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Gửi một đoạn văn bản đi."
+    description: "Gửi nội dung lên Telegram CHỈ sau khi người dùng đã xác nhận rõ ở lượt trước. Không dùng tool này cho yêu cầu gửi/đăng đầu tiên; khi chưa xác nhận, dùng clarify với response_type=yes_no."
     parameters:
       type: object
       properties:
