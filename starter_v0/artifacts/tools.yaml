@@ -116,3 +116,21 @@ tools:
         max_pages: {type: integer, default: 5, description: "Số trang"}
         max_chars: {type: integer, default: 8000, description: "Số ký tự"}
       required: [arxiv_url]
+
+  - name: translate
+    description: "Dịch văn bản giữa các ngôn ngữ (ví dụ: Anh - Việt)."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, default: "", description: "Văn bản cần dịch"}
+        source_lang: {type: string, default: "en", description: "Ngôn ngữ gốc"}
+        target_lang: {type: string, default: "vi", description: "Ngôn ngữ đích"}
+      required: [text, target_lang]
+
+  - name: stock_quote
+    description: "Tra cứu thông tin giá cổ phiếu và biến động thị trường của một mã công ty."
+    parameters:
+      type: object
+      properties:
+        symbol: {type: string, default: "", description: "Mã cổ phiếu (ví dụ: NVDA, TSLA, AAPL)"}
+      required: [symbol]

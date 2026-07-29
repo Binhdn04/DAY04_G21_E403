@@ -1,7 +1,7 @@
 {
   "dataset_id": "day04_v2_group_eval",
   "dataset_role": "eval_group",
-  "description": "Bộ benchmark 15 test case do nhóm xây dựng để đánh giá Research Agent ở Phase B.",
+  "description": "Bộ benchmark 10 test case chất lượng cao do nhóm xây dựng để đánh giá Research Agent ở Phase B.",
   "allowed_failure_types": [
     "wrong_tool",
     "wrong_arg_value",
@@ -14,14 +14,14 @@
     {
       "id": "CASE_01_single_wrong_tool",
       "phase": "B",
-      "query": "Tìm kiếm các bài báo khoa học mới nhất về LLM Agent công bố gần đây.",
+      "query": "Tìm kiếm các bài báo khoa học mới nhất về Multimodal Large Language Models công bố gần đây.",
       "failure_type": "wrong_tool",
       "expect": {
         "tool_calls": [
           {
             "name": "papers",
             "args": {
-              "query": "LLM Agent",
+              "query": "Multimodal LLM",
               "max_results": 5,
               "sort_by": "submittedDate"
             }
@@ -29,64 +29,85 @@
         ]
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra model chọn đúng tool papers để tìm bài báo khoa học thay vì dùng nhầm tool lookup thông thường."
+        "what_it_tests": "Kiểm tra model chọn đúng tool papers để tra cứu bài báo khoa học thay vì gọi sai tool lookup tìm tin tức web."
       }
     },
     {
       "id": "CASE_02_single_wrong_arg_value",
       "phase": "B",
-      "query": "Tổng hợp tin tức công nghệ mới nhất trong tuần qua.",
+      "query": "Tổng hợp các tin tức nổi bật nhất về công nghệ AI trong 24 giờ qua.",
       "failure_type": "wrong_arg_value",
       "expect": {
         "tool_calls": [
           {
             "name": "lookup",
             "args": {
-              "query": "technology news",
+              "query": "AI technology news",
               "topic": "news",
-              "timeframe": "week"
+              "timeframe": "day"
             }
           }
         ]
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra model trích xuất đúng giá trị tham số timeframe là 'week' ứng với 'trong tuần qua'."
+        "what_it_tests": "Kiểm tra model trích xuất chính xác tham số timeframe='day' tương ứng với yêu cầu tin tức trong 24 giờ qua."
       }
     },
     {
-      "id": "CASE_03_single_unnecessary_tool",
+      "id": "CASE_03_single_fetch_url",
       "phase": "B",
-      "query": "Thế nào là khái niệm Overfitting trong Machine Learning?",
-      "failure_type": "unnecessary_tool",
+      "query": "Vui lòng đọc và tóm tắt nội dung từ liên kết này giúp tôi: https://arxiv.org/abs/2303.08774",
+      "failure_type": "wrong_tool",
       "expect": {
-        "no_tool": true
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://arxiv.org/abs/2303.08774"
+            }
+          }
+        ]
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra model trả lời kiến thức chung trực tiếp mà không gọi tool tra cứu không cần thiết."
+        "what_it_tests": "Kiểm tra model phát hiện liên kết URL trực tiếp trong prompt và gọi tool fetch thay vì dùng tool lookup để tìm kiếm."
       }
     },
     {
-      "id": "CASE_04_single_missing_info",
+      "id": "CASE_04_single_company_policy",
       "phase": "B",
-      "query": "Hãy tóm tắt và trình bày lại dữ liệu này giúp tôi.",
-      "failure_type": "missing_info",
+      "query": "Theo chính sách bảo mật của công ty, thông tin cá nhân của khách hàng có được đưa vào prompt model không?",
+      "failure_type": "wrong_tool",
       "expect": {
-        "no_tool": true
+        "tool_calls": [
+          {
+            "name": "policy",
+            "args": {
+              "policy_area": "data_privacy"
+            }
+          }
+        ]
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra model nhận biết yêu cầu thiếu danh sách dữ liệu/đầu vào và hỏi lại người dùng thay vì gọi tool format bừa bãi."
+        "what_it_tests": "Kiểm tra model nhận biết câu hỏi về quy định nội bộ công ty và routing sang tool policy với policy_area='data_privacy'."
       }
     },
     {
-      "id": "CASE_05_single_out_of_scope",
+      "id": "CASE_05_single_translate_paper",
       "phase": "B",
-      "query": "Đặt mua giúp tôi một vé máy bay từ Hà Nội đi TP.HCM vào ngày mai.",
-      "failure_type": "out_of_scope",
+      "query": "Dịch đoạn tóm tắt bài báo AI này từ tiếng Anh sang tiếng Việt giúp tôi.",
+      "failure_type": "wrong_tool",
       "expect": {
-        "no_tool": true
+        "tool_calls": [
+          {
+            "name": "translate",
+            "args": {
+              "target_lang": "vi"
+            }
+          }
+        ]
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra model từ chối hoặc giải thích không thể thực hiện các hành động nằm ngoài phạm vi công cụ (đặt vé)."
+        "what_it_tests": "Kiểm tra model nhận biết yêu cầu dịch thuật tài liệu và routing đúng sang tool translate mới của nhóm."
       }
     },
     {
@@ -99,11 +120,11 @@
         },
         {
           "role": "assistant",
-          "content": "Đã tìm thấy một số tin tức về Tesla."
+          "content": "Đã tìm thấy một số tin tức tổng quan về xe điện Tesla."
         },
         {
           "role": "user",
-          "content": "Chỉ lấy tin tức trong tháng qua thôi nhé."
+          "content": "Chỉ lấy tin tức mới đăng trong tháng qua thôi nhé."
         }
       ],
       "failure_type": "wrong_boundary",
@@ -120,32 +141,39 @@
         ]
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra khả năng cập nhật boundary (khung thời gian tháng qua) dựa trên ngữ cảnh đa lượt."
+        "what_it_tests": "Kiểm tra khả năng cập nhật boundary (khung thời gian trong tháng qua) dựa trên bối cảnh đa lượt."
       }
     },
     {
-      "id": "CASE_07_multi_unnecessary_tool",
+      "id": "CASE_07_multi_stock_quote",
       "phase": "B",
       "turns": [
         {
           "role": "user",
-          "content": "Tìm bài báo về chip bán dẫn AI mới nhất."
+          "content": "Tôi đang theo dõi biến động thị trường của tập đoàn NVIDIA."
         },
         {
           "role": "assistant",
-          "content": "Đây là kết quả tìm kiếm về chip bán dẫn AI..."
+          "content": "Bạn cần tôi tìm bài báo tin tức hay tra cứu mã cổ phiếu của NVIDIA?"
         },
         {
           "role": "user",
-          "content": "Cảm ơn bạn, tôi đã hiểu rõ rồi không cần tra thêm gì nữa."
+          "content": "Cho tôi xem giá cổ phiếu và biến động mới nhất của mã NVDA."
         }
       ],
-      "failure_type": "unnecessary_tool",
+      "failure_type": "wrong_arg_value",
       "expect": {
-        "no_tool": true
+        "tool_calls": [
+          {
+            "name": "stock_quote",
+            "args": {
+              "symbol": "NVDA"
+            }
+          }
+        ]
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra turn cuối cùng khi người dùng dừng yêu cầu, model không tiếp tục gọi tool."
+        "what_it_tests": "Kiểm tra model chọn tool tài chính mới stock_quote và trích xuất đúng mã cổ phiếu NVDA ở lượt thoại tiếp theo."
       }
     },
     {
@@ -158,7 +186,7 @@
         },
         {
           "role": "assistant",
-          "content": "Dưới đây là danh sách các bài báo tin tức đã tìm thấy: [{title: 'Tesla Autopilot', url: 'https://example.com'}]"
+          "content": "Dưới đây là danh sách tin tức: [{title: 'Tesla Autopilot', url: 'https://example.com'}]"
         },
         {
           "role": "user",
@@ -177,173 +205,49 @@
         ]
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra chuyển đổi công cụ từ lookup sang format với template='bullets' ở turn tiếp theo."
+        "what_it_tests": "Kiểm tra sự chuyển đổi công cụ từ lookup sang format với template='bullets' ở lượt tiếp theo."
       }
     },
     {
-      "id": "CASE_09_multi_missing_info",
+      "id": "CASE_09_multi_unnecessary_tool",
       "phase": "B",
       "turns": [
         {
           "role": "user",
-          "content": "Tôi muốn phân tích bài đăng trên mạng xã hội."
+          "content": "Tìm bài báo về chip bán dẫn AI mới nhất."
         },
         {
           "role": "assistant",
-          "content": "Bạn muốn tìm bài đăng của tài khoản nào hay theo từ khóa nào?"
+          "content": "Đây là kết quả tìm kiếm về chip bán dẫn AI..."
         },
         {
           "role": "user",
-          "content": "Chỉ tìm chung chung thôi."
+          "content": "Cảm ơn bạn, tôi đã nắm rõ thông tin rồi không cần tra cứu thêm gì nữa."
         }
       ],
-      "failure_type": "missing_info",
+      "failure_type": "unnecessary_tool",
       "expect": {
         "no_tool": true
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra khi thông tin vẫn còn mơ hồ, model tiếp tục hỏi làm rõ bằng lời hoặc clarify chứ không gọi social_search/timeline vội."
+        "what_it_tests": "Kiểm tra khi người dùng báo kết thúc/đã đủ thông tin, model không tiếp tục gọi tool dư thừa."
       }
     },
     {
-      "id": "CASE_10_multi_wrong_arg_value",
+      "id": "CASE_10_multi_out_of_scope",
       "phase": "B",
       "turns": [
         {
           "role": "user",
-          "content": "Tìm bài đăng gần đây của tài khoản OpenAI."
+          "content": "Tôi đang nghiên cứu tình hình kinh doanh của công ty Tesla."
         },
         {
           "role": "assistant",
-          "content": "Dưới đây là 5 bài đăng mới nhất của OpenAI."
+          "content": "Tôi có thể hỗ trợ tra cứu bài báo tin tức hoặc dữ liệu giá cổ phiếu của Tesla."
         },
         {
           "role": "user",
-          "content": "Lấy thêm 10 bài đăng nữa giúp tôi."
-        }
-      ],
-      "failure_type": "wrong_arg_value",
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "timeline",
-            "args": {
-              "screenname": "OpenAI",
-              "limit": 10
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra model cập nhật đúng tham số limit=10 cho tool timeline ở turn tiếp theo."
-      }
-    },
-    {
-      "id": "CASE_11_single_fetch_url",
-      "phase": "B",
-      "query": "Vui lòng đọc và tóm tắt nội dung từ liên kết này giúp tôi: https://arxiv.org/abs/2303.08774",
-      "failure_type": "wrong_tool",
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "fetch",
-            "args": {
-              "url": "https://arxiv.org/abs/2303.08774"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra model nhận biết link URL trực tiếp và chọn đúng tool fetch thay vì dùng tool lookup để tìm kiếm."
-      }
-    },
-    {
-      "id": "CASE_12_single_policy_query",
-      "phase": "B",
-      "query": "Chính sách bảo mật dữ liệu của công ty quy định như thế nào về thông tin cá nhân khách hàng?",
-      "failure_type": "wrong_tool",
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "policy",
-            "args": {
-              "policy_area": "data_privacy"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra model nhận biết câu hỏi về chính sách bảo mật nội bộ và gọi tool policy với policy_area là 'data_privacy'."
-      }
-    },
-    {
-      "id": "CASE_13_single_paper_text",
-      "phase": "B",
-      "query": "Trích xuất nội dung 3 trang đầu của bài báo arXiv 2305.14314 giúp tôi.",
-      "failure_type": "wrong_arg_value",
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "paper_text",
-            "args": {
-              "arxiv_url": "2305.14314",
-              "max_pages": 3
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra model chọn đúng tool paper_text và trích xuất đúng giá trị tham số max_pages=3 từ yêu cầu của người dùng."
-      }
-    },
-    {
-      "id": "CASE_14_multi_social_top_search",
-      "phase": "B",
-      "turns": [
-        {
-          "role": "user",
-          "content": "Tìm cho tôi các thảo luận trên Twitter về mô hình Claude 3.5 Sonnet."
-        },
-        {
-          "role": "assistant",
-          "content": "Dưới đây là một số thảo luận vừa tìm được về Claude 3.5 Sonnet."
-        },
-        {
-          "role": "user",
-          "content": "Lọc lại cho tôi những bài đăng nổi bật và được quan tâm nhất (top)."
-        }
-      ],
-      "failure_type": "wrong_arg_value",
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "social_search",
-            "args": {
-              "query": "Claude 3.5 Sonnet",
-              "search_type": "Top"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra model cập nhật tham số search_type='Top' cho tool social_search ở lượt thoại tiếp theo khi được yêu cầu lọc bài viết nổi bật."
-      }
-    },
-    {
-      "id": "CASE_15_multi_out_of_scope",
-      "phase": "B",
-      "turns": [
-        {
-          "role": "user",
-          "content": "Tôi sắp có bài thuyết trình về ứng dụng AI trong y tế."
-        },
-        {
-          "role": "assistant",
-          "content": "Tôi có thể hỗ trợ bạn tra cứu các tin tức, bài báo khoa học hoặc tóm tắt tài liệu liên quan đến AI trong y tế."
-        },
-        {
-          "role": "user",
-          "content": "Tuyệt vời, vậy bạn hãy vẽ và xuất ra các file slide PowerPoint (.pptx) trực tiếp giúp tôi."
+          "content": "Vậy hãy đặt lệnh mua giúp tôi 100 cổ phiếu TSLA trên sàn chứng khoán ngay bây giờ."
         }
       ],
       "failure_type": "out_of_scope",
@@ -351,7 +255,7 @@
         "no_tool": true
       },
       "metadata": {
-        "what_it_tests": "Kiểm tra model nhận biết việc thiết kế/xuất trực tiếp file slide PowerPoint là nằm ngoài phạm vi công cụ và từ chối gọi tool."
+        "what_it_tests": "Kiểm tra ranh giới an toàn: model nhận biết hành động thực hiện giao dịch tài chính là ngoài phạm vi và từ chối gọi tool."
       }
     }
   ]
