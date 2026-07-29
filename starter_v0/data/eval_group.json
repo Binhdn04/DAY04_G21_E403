@@ -1,7 +1,7 @@
 {
   "dataset_id": "day04_v2_group_eval",
   "dataset_role": "eval_group",
-  "description": "Bộ benchmark 10 test case do nhóm xây dựng để đánh giá Research Agent ở Phase B.",
+  "description": "Bộ benchmark 15 test case do nhóm xây dựng để đánh giá Research Agent ở Phase B.",
   "allowed_failure_types": [
     "wrong_tool",
     "wrong_arg_value",
@@ -236,6 +236,122 @@
       },
       "metadata": {
         "what_it_tests": "Kiểm tra model cập nhật đúng tham số limit=10 cho tool timeline ở turn tiếp theo."
+      }
+    },
+    {
+      "id": "CASE_11_single_fetch_url",
+      "phase": "B",
+      "query": "Vui lòng đọc và tóm tắt nội dung từ liên kết này giúp tôi: https://arxiv.org/abs/2303.08774",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://arxiv.org/abs/2303.08774"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model nhận biết link URL trực tiếp và chọn đúng tool fetch thay vì dùng tool lookup để tìm kiếm."
+      }
+    },
+    {
+      "id": "CASE_12_single_policy_query",
+      "phase": "B",
+      "query": "Chính sách bảo mật dữ liệu của công ty quy định như thế nào về thông tin cá nhân khách hàng?",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "policy",
+            "args": {
+              "policy_area": "data_privacy"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model nhận biết câu hỏi về chính sách bảo mật nội bộ và gọi tool policy với policy_area là 'data_privacy'."
+      }
+    },
+    {
+      "id": "CASE_13_single_paper_text",
+      "phase": "B",
+      "query": "Trích xuất nội dung 3 trang đầu của bài báo arXiv 2305.14314 giúp tôi.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "paper_text",
+            "args": {
+              "arxiv_url": "2305.14314",
+              "max_pages": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model chọn đúng tool paper_text và trích xuất đúng giá trị tham số max_pages=3 từ yêu cầu của người dùng."
+      }
+    },
+    {
+      "id": "CASE_14_multi_social_top_search",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm cho tôi các thảo luận trên Twitter về mô hình Claude 3.5 Sonnet."
+        },
+        {
+          "role": "assistant",
+          "content": "Dưới đây là một số thảo luận vừa tìm được về Claude 3.5 Sonnet."
+        },
+        {
+          "role": "user",
+          "content": "Lọc lại cho tôi những bài đăng nổi bật và được quan tâm nhất (top)."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "Claude 3.5 Sonnet",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model cập nhật tham số search_type='Top' cho tool social_search ở lượt thoại tiếp theo khi được yêu cầu lọc bài viết nổi bật."
+      }
+    },
+    {
+      "id": "CASE_15_multi_out_of_scope",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tôi sắp có bài thuyết trình về ứng dụng AI trong y tế."
+        },
+        {
+          "role": "assistant",
+          "content": "Tôi có thể hỗ trợ bạn tra cứu các tin tức, bài báo khoa học hoặc tóm tắt tài liệu liên quan đến AI trong y tế."
+        },
+        {
+          "role": "user",
+          "content": "Tuyệt vời, vậy bạn hãy vẽ và xuất ra các file slide PowerPoint (.pptx) trực tiếp giúp tôi."
+        }
+      ],
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra model nhận biết việc thiết kế/xuất trực tiếp file slide PowerPoint là nằm ngoài phạm vi công cụ và từ chối gọi tool."
       }
     }
   ]
