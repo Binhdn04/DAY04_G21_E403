@@ -9,7 +9,7 @@
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Hỏi lại người dùng khi thiếu thông tin bắt buộc (như URL, handle/screenname) hoặc cần hỏi ý kiến xác nhận trước khi thực hiện hành động (như gửi tin nhắn)."
     parameters:
       type: object
       properties:
@@ -19,16 +19,16 @@ tools:
       required: [question]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: "Lấy các bài đăng gần đây của một người dùng cụ thể trên Twitter/X qua handle (screenname)."
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
+        screenname: {type: string, default: "", description: "Tên tài khoản (handle)"}
         limit: {type: integer, default: 5, description: "Số lượng"}
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: "Tìm kiếm bài đăng/tweet theo chủ đề trên mạng xã hội Twitter/X."
     parameters:
       type: object
       properties:
@@ -38,22 +38,22 @@ tools:
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: "Tra cứu thông tin/tin tức (news) trên web/internet. Sử dụng khi người dùng muốn tìm thông tin trên web hoặc chuyển từ tìm kiếm Twitter sang web."
     parameters:
       type: object
       properties:
         query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
+        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại (chọn news nếu là tin tức)"}
         timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
         max_results: {type: integer, default: 5, description: "Số kết quả"}
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: "Đọc và trích xuất nội dung từ một địa chỉ URL/trang web cụ thể đã được cung cấp."
     parameters:
       type: object
       properties:
-        url: {type: string, default: "", description: "Địa chỉ"}
+        url: {type: string, default: "", description: "Địa chỉ URL"}
       required: [url]
 
   - name: format

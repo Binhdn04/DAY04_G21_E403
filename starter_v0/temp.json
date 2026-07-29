@@ -1,0 +1,1 @@
+{"actual": [{"name": "social_search", "args": {"query": "OpenAI", "search_type": "Latest", "limit": 5}}], "expect": {"tool_calls": [{"name": "lookup", "args": {"query": "OpenAI", "topic": "news"}}]}}
