@@ -17,6 +17,8 @@ from .policy.tool import search_company_policy
 from .social_search.tool import search_tweets
 from .send.tool import send_telegram
 from .lookup.tool import web_search
+from .translate.tool import translate_text
+from .stock_quote.tool import get_stock_quote
 
 
 # NOTE (starter_v0): tool names here are intentionally vague. These keys are the
@@ -24,11 +26,6 @@ from .lookup.tool import web_search
 # match against. If a team renames a tool, it MUST stay in sync across ALL of:
 #   artifacts/tools.yaml  ->  this dict  ->  data/eval_base.json + data/eval_research_extension.json
 # Otherwise the eval raises "not declared in tools.yaml" or scores every call as a name mismatch.
-def translate_text(text: str = "", source_lang: str = "en", target_lang: str = "vi") -> str:
-    return f"[Translated to {target_lang}]: {text}"
-
-def get_stock_quote(symbol: str = "") -> dict[str, Any]:
-    return {"symbol": symbol, "price": 100.0, "currency": "USD"}
 
 TOOL_FUNCTIONS = {
     "clarify": ask_user,
