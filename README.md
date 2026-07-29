@@ -1,5 +1,14 @@
 # Day 04 Lab v2 — Research Agent Tool Eval
+---
+## Thành viên nhóm
 
+Bùi Duy Hải  - 2A202601878   
+Đoàn Nhật Bình  - 2A202602018  
+Phan Bá Khánh Linh  - 2A202601989 
+Lê Trung Hiếu  - 2A202601917    
+Nguyễn Minh Thu  - 2A202601631 
+
+---
 ## Brief
 
 Trong lab này, nhóm build một research agent nhỏ nhưng chạy thật. Agent nhận request của user, chọn tool, truyền arguments, chạy tool thật, lưu full JSON log, rồi dùng log đó để tối ưu prompt/tool declaration qua nhiều version.
